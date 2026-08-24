@@ -1,26 +1,42 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #000000;
+  --foreground: #ffffff;
+
+  /* designmanual: menu farver */
+  --color-menu-bg: #000000;
+  --color-menu-fg: #ffffff;
+  --color-menu-hover-bg: #ffffff;
+  --color-menu-hover-fg: #000000;
+  --color-menu-active-bg: #bf532c;
+  --color-menu-active-fg: #000000;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --color-menu-bg: var(--color-menu-bg);
+  --color-menu-fg: var(--color-menu-fg);
+  --color-menu-hover-bg: var(--color-menu-hover-bg);
+  --color-menu-hover-fg: var(--color-menu-hover-fg);
+  --color-menu-active-bg: var(--color-menu-active-bg);
+  --color-menu-active-fg: var(--color-menu-active-fg);
+  --font-sans: var(--font-exo-2);
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  /* designmanual: fontsize mobil (base) / desktop (-lg, brug md:) */
+  --text-menu: 1rem; /* 16px */
+  --text-menu-lg: 1.5625rem; /* 25px */
+  --text-headline: 1.5625rem; /* 25px */
+  --text-headline-lg: 2.5rem; /* 40px */
+  --text-headline-sub: 1rem; /* 16px */
+  --text-headline-sub-lg: 1.25rem; /* 20px */
+  --text-body: 1rem; /* 16px, samme på mobil og desktop */
+  --text-contact: 1rem; /* 16px */
+  --text-contact-lg: 1.5rem; /* 24px */
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
 }
