@@ -60,7 +60,7 @@ export default function HomeClient({ menuItems }: HomeClientProps) {
         </div>
       )}
 
-      {/* Intro-video vist på forsiden */}
+      
       <div className="w-full max-w-5xl rounded-lg border border-s-olive-200 overflow-hidden p-3 ">
         <video
           src="/images/intro.mp4"

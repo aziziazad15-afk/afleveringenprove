@@ -14,7 +14,7 @@ const DashboardPage = () => {
     e.preventDefault()
     setMessage('')
 
-    const response = await fetch('http://localhost:4000/api/menu', {
+    const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/menu`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       credentials: 'include',
