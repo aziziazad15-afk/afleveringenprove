@@ -1,13 +1,17 @@
-"use client";
+"use client"; //Fordi vi bruger useState og onclick
+
+/* det her er "hjernen" på forsiden: den holder styr på hvad brugeren har klikket på,  */
 
 import { useState } from "react";
 import Navbar from "./Navbar";
 
+/* MongoDB/API'et sender. headline?: med ? betyder feltet er valgfrit (kan mangle). content: ContentBlock[] betyder "en liste af ContentBlock-objekter." */
 type ContentBlock = {
   headline?: string;
   text: string;
 };
 
+/* Her modtager HomeClient en liste af MenuItem */
 type MenuItem = {
   _id: string;
   name: string;
@@ -41,19 +45,33 @@ export default function HomeClient({ menuItems }: HomeClientProps) {
 
       {/* Modal/popup: vises kun når der er valgt et menupunkt */}
       {activeItem && (
-        <div className="fixed inset-0 flex items-center justify-center bg-black/70">
-          <div className="bg-black border border-white p-6">
+        <div className="fixed inset-0 flex items-center justify-center bg-black/70 p-4">
+          <div className="w-[90vw] max-w-5xl max-h-[80vh] overflow-y-auto bg-black border border-white p-6">
             {/* Luk-knap nulstiller activeItem, så modalen forsvinder */}
-            <button onClick={() => setActiveItem(null)}>Luk</button>
-
+            <div className="flex justify-end"> 
+            <button onClick={() => setActiveItem(null)}>X</button>
+            </div>
             {activeMenuItem && (
-              <div>
-                <h2>{activeMenuItem.description.paragraph}</h2>
+              <div className="flex flex-col md:flex-row gap-4 mt-2">
+                {/* Billedet der hører til dette menupunkt (fra menuItems-dataen) */}
+                <img
+                  src={`/images/${activeMenuItem.img}`}
+                  alt={activeMenuItem.name}
+                  className="w-full md:w-1/2 h-auto object-cover"
+                />
 
-                {/* Render hver tekstblok fra beskrivelsens content-liste */}
-                {activeMenuItem.description.content.map((block, index) => (
-                  <p key={index}>{block.text}</p>
-                ))}
+                <div>
+                  <h2 className="text-headline-sub md:text-headline-sub-lg font-bold text-menu-active-bg">
+                    {activeMenuItem.description.paragraph}
+                  </h2>
+
+                  {/* Render hver tekstblok fra beskrivelsens content-liste */}
+                  {activeMenuItem.description.content.map((block, index) => (
+                    <p key={index} className="text-body mt-2">
+                      {block.text}
+                    </p>
+                  ))}
+                </div>
               </div>
             )}
           </div>
